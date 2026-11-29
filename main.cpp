@@ -18,7 +18,8 @@ int main(int argc, char *argv[]) {
          << "3. restock barang\n"
          << "4. Pemberian Promo\n"
          << "5. Hapus barang\n"
-         << "pilih rentang angka diatas\n>>";
+         << "6. keluar program\n"
+         << "pilih rentang angka diatas\n>> ";
     cin >> pilihan;
 
     switch (pilihan) {
@@ -36,7 +37,7 @@ int main(int argc, char *argv[]) {
               "ada.\n2.tambah barang baru\nmasukkan opsi: ";
       cin >> pilihopsi;
       if (pilihopsi == 1) {
-        cout << "belum kelar coy\n";
+        RestockBarang();
       } else if (pilihopsi == 2) {
         TambahBarang();
       }
@@ -50,10 +51,13 @@ int main(int argc, char *argv[]) {
       HapusBarang();
       break;
     }
+    case 6: {
+      cout << "senang bekerja dengan anda, karyawan~";
+      break;
+    }
 
     default: {
-      cout << "opsi tidak valid!\n menghentikan program...";
-      return 0;
+      cout << "opsi tidak valid!\n mengulangi daftar...";
     }
     }
   } while (!(pilihan == 6));

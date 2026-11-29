@@ -1,5 +1,6 @@
 #include <iomanip>
 #include <iostream>
+#include <ostream>
 #include <string>
 #include <vector>
 
@@ -15,7 +16,6 @@ struct barang {
   int diskon;
   double hargasetelahdiskon;
 };
-
 
 barang baru;
 // 1. Ubah jadi 3 Dimensi: [Lapisan Kode Unik][Baris][Kolom Barang]
@@ -111,6 +111,42 @@ void TambahBarang() {
     cin >> pilihan;
     if (!(pilihan == 'y' || pilihan == 'Y')) {
       break;
+    }
+  }
+}
+
+void RestockBarang() {
+  if (daftarbarang.empty()) {
+    cout << "isi barang dulu lawak\n";
+    return;
+  }
+  int koderestock;
+  while (true) {
+    cout << "\nMasukkan kode unik barang yang ingin di restock: ";
+    cin >> koderestock;
+    bool indexKetemu = false;
+    int i = 0;
+    for (int i = 0; i < daftarbarang.size(); i++) {
+      if (daftarbarang[i].kodeunik == koderestock) {
+        indexKetemu = true;
+        break;
+      }
+    }
+    int jumlahrestock;
+    if (indexKetemu == true) {
+      cout << "nama barang: " << daftarbarang[i].namabarang
+           << "\nstok saat ini: " << daftarbarang[i].jumlahstok
+           << "\n\nmasukkan jumlah yang di restock: ";
+      cin >> jumlahrestock;
+
+      cout << "Stok terbaru sudah di tambahkan!\nBarang: "
+           << daftarbarang[i].namabarang
+           << "\nstok sebelumnya: " << daftarbarang[i].jumlahstok << endl;
+      daftarbarang[i].jumlahstok = daftarbarang[i].jumlahstok + jumlahrestock;
+      cout << "stok sesudah: " << daftarbarang[i].jumlahstok << endl;
+      break;
+    } else {
+      cout << "kode unik gaada di daftar. Nipu kah?";
     }
   }
 }

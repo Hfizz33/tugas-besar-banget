@@ -21,10 +21,21 @@ string shiftCipher(const string &teks, int shift) {
   return hasil;
 }
 
+// int percobaanlogin(int percobaan) {
+//   percobaan++;
+//   if (percobaan > 2) {
+//     cout << "brain cell issue atau maling mas?\nmematikan program...";
+//     return percobaan;
+//   }
+//   return percobaan;
+// }
+
 void login() {
   while (true) {
-    string password = "ehqmrepjeqmhm";
+    string password = "ehqmrepjeqmhm"; // enkripsi jaman sekarang yang paling
+                                       // relevan buat di hack
     string passinput;
+    int percobaan = 0;
 
     cout << "masukkan password: ";
     cin >> passinput;
@@ -35,6 +46,10 @@ void login() {
       break;
     } else {
       cout << "password tidak valid!\n";
+      // percobaanlogin(percobaan);
+      // if (percobaanlogin(percobaan) > 2) {
+      //   break;
+      // }
     }
   }
 }

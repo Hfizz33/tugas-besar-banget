@@ -7,3 +7,4 @@ void login();
 void tampilbarang();
 void TambahBarang();
 void HapusBarang();
+void RestockBarang();
