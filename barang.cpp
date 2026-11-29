@@ -16,6 +16,7 @@ struct barang {
   double hargasetelahdiskon;
 };
 
+
 barang baru;
 // 1. Ubah jadi 3 Dimensi: [Lapisan Kode Unik][Baris][Kolom Barang]
 vector<vector<vector<barang>>> daftarbarang;
