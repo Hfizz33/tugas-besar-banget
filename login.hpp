@@ -4,3 +4,5 @@ using namespace std;
 
 string shiftCipher(const string &teks, int shift);
 void login();
+void tampilbarang();
+void TambahBarang();

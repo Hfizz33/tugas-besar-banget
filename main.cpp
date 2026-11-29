@@ -13,17 +13,17 @@ int main(int argc, char *argv[]) {
   do {
 
     cout << "silahkan pilih salah satu opsi di bawah ini:\n"
-         << "1. management barang\n"
-         << "2. transaksi kasir\n"
+         << "1. daftar barang\n"
+         << "2. laporan penjualan harian\n"
          << "3. restock barang\n"
-         << "4. riwayat transaksi kasir\n"
-         << "5. keluar\n"
+         << "4. Pemberian Promo\n"
+         << "5. Hapus barang\n"
          << "pilih rentang angka diatas\n>>";
     cin >> pilihan;
 
     switch (pilihan) {
     case 1: {
-      // management barang\n
+      tampilbarang();
       break;
     }
     case 2: {
@@ -31,11 +31,19 @@ int main(int argc, char *argv[]) {
       break;
     }
     case 3: {
-      // restock barang
+      int pilihopsi;
+      cout << "silahkan pilih salah satu opsi:\n1.restock barang yang sudah "
+              "ada.\n2.tambah barang baru\nmasukkan opsi: ";
+      cin >> pilihopsi;
+      if (pilihopsi == 1) {
+        cout << "belum kelar coy\n";
+      } else if (pilihopsi == 2) {
+        TambahBarang();
+      }
       break;
     }
     case 4: {
-      // riwayat transaksi
+      // laporan penjualan
       break;
     }
     case 5: {

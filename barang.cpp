@@ -114,8 +114,7 @@ void TambahBarang() {
   }
 }
 
-int main(int argc, char *argv[]) {
-  TambahBarang();
+void tampilbarang() {
 
   cout << fixed << setprecision(0);
 
@@ -208,6 +207,4 @@ int main(int argc, char *argv[]) {
   } else {
     cout << "semua stok aman diatas 5";
   }
-
-  return 0;
 }
