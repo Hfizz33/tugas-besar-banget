@@ -115,6 +115,40 @@ void TambahBarang() {
   }
 }
 
+void HapusBarang() {
+  // Pengaman agar tidak terjebak infinite loop jika daftar masih kosong
+  if (daftarbarang.empty()) {
+    cout << "\nDaftar barang masih kosong! Tidak ada data yang bisa dihapus.\n";
+    return;
+  }
+
+  int kodeHapus;
+  while (true) {
+    cout << "\nMasukkan kode unik barang yang ingin dihapus: ";
+    cin >> kodeHapus;
+
+    int indexKetemu = -1;
+    // Telusuri setiap lapisan kode unik
+    for (int i = 0; i < daftarbarang.size(); i++) {
+      if (daftarbarang[i][0][0].kodeunik == kodeHapus) {
+        indexKetemu = i;
+        break;
+      }
+    }
+
+    if (indexKetemu != -1) {
+      string namaBarang = daftarbarang[indexKetemu][0][0].namabarang;
+      // Hapus seluruh lapisan pada indeks yang ditemukan
+      daftarbarang.erase(daftarbarang.begin() + indexKetemu);
+      cout << "Barang \"" << namaBarang << "\" (Kode: " << kodeHapus
+           << ") berhasil dihapus!\n";
+      break; // Keluar dari loop karena barang sudah ketemu & dihapus
+    } else {
+      cout << "Kode unik tidak ada di daftar barang! Silahkan coba lagi.\n";
+    }
+  }
+}
+
 void tampilbarang() {
 
   cout << fixed << setprecision(0);
