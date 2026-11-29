@@ -47,15 +47,16 @@ int main(int argc, char *argv[]) {
       break;
     }
     case 5: {
-      cout << "terimakasih telah menggunakan program kami";
+      HapusBarang();
       break;
     }
+
     default: {
       cout << "opsi tidak valid!\n menghentikan program...";
       return 0;
     }
     }
-  } while (!(pilihan == 5));
+  } while (!(pilihan == 6));
 
   return 0;
 }
