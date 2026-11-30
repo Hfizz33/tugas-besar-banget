@@ -32,8 +32,8 @@ string shiftCipher(const string &teks, int shift) {
 
 void login() {
   while (true) {
-    string password = "ehqmrepjeqmhm"; // enkripsi jaman sekarang yang paling
-                                       // relevan buat di hack
+    string password = "oipsqtso_3"; // enkripsi jaman sekarang yang paling
+                                    // relevan buat di hack
     string passinput;
     int percobaan = 0;
 
