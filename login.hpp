@@ -20,6 +20,7 @@ void tampilbarang();
 void TambahBarang();
 void HapusBarang();
 void RestockBarang();
+void LaporanPenjualanHarian();
 
 extern vector<barang> daftarbarang;
 

@@ -1,9 +1,9 @@
+#include "login.hpp"
 #include <iomanip>
 #include <iostream>
 #include <ostream>
 #include <string>
 #include <vector>
-#include "login.hpp"
 
 using namespace std;
 
@@ -101,6 +101,181 @@ void TambahBarang() {
     cout << "Ingin menambah barang lagi? (y/n): ";
     cin >> pilihan;
     if (!(pilihan == 'y' || pilihan == 'Y')) {
+      break;
+    }
+  }
+}
+// Struct sementara untuk menampung data penjualan sebelum diproses (buffer)
+struct ItemTerjual {
+  int indexAsli; // Menyimpan posisi index di daftarbarang biar gampang potong
+                 // stok
+  int kodeunik;
+  string namabarang;
+  double hargabeli;
+  double hargajual; // Diambil dari hargasetelahdiskon
+  int jumlahTerjual;
+  double selisih; // (hargajual - hargabeli) * jumlahTerjual
+};
+
+// --- FUNGSI HITUNG TOTAL ---
+int hitungTotalTerjual(const vector<ItemTerjual> &laporan) {
+  int total = 0;
+  for (int i = 0; i < laporan.size(); i++) {
+    total += laporan[i].jumlahTerjual;
+  }
+  return total;
+}
+
+double hitungTotalSelisih(const vector<ItemTerjual> &laporan) {
+  double total = 0;
+  for (int i = 0; i < laporan.size(); i++) {
+    total += laporan[i].selisih;
+  }
+  return total;
+}
+
+// --- FUNGSI HITUNG RATA-RATA ---
+double hitungRataRata(double totalNilai, int jumlahData) {
+  if (jumlahData == 0) {
+    return 0; // Pengaman biar nggak error division by zero
+  }
+  return totalNilai / jumlahData;
+}
+
+// --- FUNGSI LAPORAN PENJUALAN HARIAN ---
+void LaporanPenjualanHarian() {
+  if (daftarbarang.empty()) {
+    cout << "Isi barang dulu lawak\n";
+    return;
+  }
+
+  vector<ItemTerjual> laporanSementara;
+  int kodeInput;
+  char pilihan;
+
+  while (true) {
+    cout << "\nMasukkan kode unik barang yang terjual: ";
+    cin >> kodeInput;
+
+    int indexKetemu = -1;
+    for (int i = 0; i < daftarbarang.size(); i++) {
+      if (daftarbarang[i].kodeunik == kodeInput) {
+        indexKetemu = i;
+        break;
+      }
+    }
+
+    if (indexKetemu == -1) {
+      cout << "Kode unik tidak ditemukan! Silakan coba lagi.\n";
+      continue;
+    }
+
+    // Hitung stok yang sudah masuk di laporanSementara (jaga-jaga kalau user
+    // input kode yang sama 2x)
+    int sudahDiLaporan = 0;
+    for (int i = 0; i < laporanSementara.size(); i++) {
+      if (laporanSementara[i].kodeunik == kodeInput) {
+        sudahDiLaporan += laporanSementara[i].jumlahTerjual;
+      }
+    }
+    int stokTersedia = daftarbarang[indexKetemu].jumlahstok - sudahDiLaporan;
+
+    if (stokTersedia <= 0) {
+      cout << "Stok barang \"" << daftarbarang[indexKetemu].namabarang
+           << "\" sudah habis atau semuanya sudah masuk di laporan ini!\n";
+      continue;
+    }
+
+    cout << "Barang ditemukan: " << daftarbarang[indexKetemu].namabarang
+         << " (Stok tersedia: " << stokTersedia << ")\n";
+
+    // Validasi input jumlah terjual
+    int terjual;
+    while (true) {
+      cout << "Masukkan jumlah stok yang terjual hari ini: ";
+      cin >> terjual;
+
+      if (terjual <= 0) {
+        cout << "Jumlah terjual harus lebih dari 0! Input ulang.\n";
+      } else if (terjual > stokTersedia) {
+        cout << "Melebihi stok yang tersedia (" << stokTersedia
+             << ")! Silakan input ulang.\n";
+      } else {
+        break;
+      }
+    }
+
+    // Masukkan ke buffer laporanSementara
+    ItemTerjual item;
+    item.indexAsli = indexKetemu;
+    item.kodeunik = daftarbarang[indexKetemu].kodeunik;
+    item.namabarang = daftarbarang[indexKetemu].namabarang;
+    item.hargabeli = daftarbarang[indexKetemu].hargabeli;
+    item.hargajual = daftarbarang[indexKetemu]
+                         .hargasetelahdiskon; // Pakai harga setelah diskon
+    item.jumlahTerjual = terjual;
+    item.selisih = (item.hargajual - item.hargabeli) * terjual;
+
+    laporanSementara.push_back(item);
+
+    // --- TAMPILKAN TABEL REKAP ---
+    cout << fixed << setprecision(0);
+    cout << "\n================================================================"
+            "========================================\n";
+    cout << left << setw(11) << "Kode Unik" << "| " << setw(22) << "Nama Barang"
+         << "| " << setw(14) << "Harga Beli" << "| " << setw(14) << "Harga Jual"
+         << "| " << setw(15) << "Total Terjual" << "| " << setw(18)
+         << "Selisih (Laba)" << "\n";
+    cout << "=================================================================="
+            "======================================\n";
+
+    for (int i = 0; i < laporanSementara.size(); i++) {
+      cout << left << setw(11) << laporanSementara[i].kodeunik << "| "
+           << setw(22) << laporanSementara[i].namabarang << "| " << setw(14)
+           << laporanSementara[i].hargabeli << "| " << setw(14)
+           << laporanSementara[i].hargajual << "| " << setw(15)
+           << laporanSementara[i].jumlahTerjual << "| " << setw(18)
+           << laporanSementara[i].selisih << "\n";
+    }
+    cout << "=================================================================="
+            "======================================\n";
+
+    // Panggil fungsi hitung total & rata-rata
+    int totalStokTerjual = hitungTotalTerjual(laporanSementara);
+    double totalSelisih = hitungTotalSelisih(laporanSementara);
+    double rataRataTerjual =
+        hitungRataRata(totalStokTerjual, laporanSementara.size());
+    double rataRataSelisih =
+        hitungRataRata(totalSelisih, laporanSementara.size());
+
+    cout << "Total Stok Terjual          : " << totalStokTerjual << " pcs\n";
+    cout << "Total Selisih (Keuntungan)  : Rp " << totalSelisih << "\n";
+    cout << "------------------------------------------------------------------"
+            "--------------------------------------\n";
+    cout << fixed
+         << setprecision(2); // Biar rata-rata bisa nampilin desimal kalau ada
+    cout << "Overall Average Terjual     : " << rataRataTerjual
+         << " pcs / transaksi\n";
+    cout << "Overall Average Selisih     : Rp " << rataRataSelisih
+         << " / transaksi\n";
+    cout << "=================================================================="
+            "======================================\n";
+
+    // Tanya user: tambah barang lagi atau langsung proses?
+    cout << "\nTambah barang lagi ke laporan? (y = Tambah / n = Proses & "
+            "Potong Stok): ";
+    cin >> pilihan;
+
+    if (!(pilihan == 'y' || pilihan == 'Y')) {
+      // Proses pengurangan stok asli
+      for (int i = 0; i < laporanSementara.size(); i++) {
+        int idx = laporanSementara[i].indexAsli;
+        daftarbarang[idx].jumlahstok -= laporanSementara[i].jumlahTerjual;
+      }
+
+      simpancsv(daftarbarang); // Update file CSV
+      cout << "\nLaporan berhasil diproses! Stok barang telah diperbarui dan "
+              "disimpan ke CSV.\n";
       break;
     }
   }

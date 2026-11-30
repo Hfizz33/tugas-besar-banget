@@ -14,7 +14,6 @@ int main(int argc, char *argv[]) {
 
   do {
 
-
     cout << "silahkan pilih salah satu opsi di bawah ini:\n"
          << "1. daftar barang\n"
          << "2. laporan penjualan harian\n"
@@ -31,7 +30,7 @@ int main(int argc, char *argv[]) {
       break;
     }
     case 2: {
-      // transaksi kasir
+      LaporanPenjualanHarian();
       break;
     }
     case 3: {
