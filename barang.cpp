@@ -3,19 +3,9 @@
 #include <ostream>
 #include <string>
 #include <vector>
+#include "login.hpp"
 
 using namespace std;
-
-struct barang {
-  int kodeunik;
-  string namabarang;
-  double hargabeli;
-  double hargajual;
-  int jumlahstok;
-  string namapromo;
-  int diskon;
-  double hargasetelahdiskon;
-};
 
 barang baru;
 // 1. Ubah jadi 3 Dimensi: [Lapisan Kode Unik][Baris][Kolom Barang]
@@ -106,6 +96,7 @@ void TambahBarang() {
 
     // Buat lapisan 3D baru untuk kodeunik yang sudah terjamin unik
     daftarbarang.push_back(baru);
+    simpancsv(daftarbarang);
 
     cout << "Ingin menambah barang lagi? (y/n): ";
     cin >> pilihan;
@@ -144,6 +135,7 @@ void RestockBarang() {
            << "\nstok sebelumnya: " << daftarbarang[i].jumlahstok << endl;
       daftarbarang[i].jumlahstok = daftarbarang[i].jumlahstok + jumlahrestock;
       cout << "stok sesudah: " << daftarbarang[i].jumlahstok << endl;
+      simpancsv(daftarbarang);
       break;
     } else {
       cout << "kode unik gaada di daftar. Nipu kah?";
@@ -179,6 +171,7 @@ void HapusBarang() {
       daftarbarang.erase(daftarbarang.begin() + indexKetemu);
       cout << "Barang \"" << namaBarang << "\" (Kode: " << kodeHapus
            << ") berhasil dihapus!\n";
+      simpancsv(daftarbarang);
       break; // Keluar dari loop karena barang sudah ketemu & dihapus
     } else {
       cout << "Kode unik tidak ada di daftar barang! Silahkan coba lagi.\n";

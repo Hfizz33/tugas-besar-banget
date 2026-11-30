@@ -3,6 +3,8 @@
 using namespace std;
 int main(int argc, char *argv[]) {
   int pilihan;
+
+  bukafile(daftarbarang);
   // berada di login.
   login();
 
@@ -11,6 +13,7 @@ int main(int argc, char *argv[]) {
   cout << "==========================\n";
 
   do {
+
 
     cout << "silahkan pilih salah satu opsi di bawah ini:\n"
          << "1. daftar barang\n"

@@ -6,54 +6,53 @@
 #include "login.hpp"
 using namespace std;
 
-struct barang {
-  int kodeunik;
-  string namabarang;
-  double hargabeli;
-  double hargajual;
-  int jumlahstok;
-  string namapromo;
-  int diskon;
-  double hargasetelahdiskon;
-};
-
 // MENYALIN ISI FILE CSV KE VEKTOR ========================================
-void bukafile(vector<vector<vector<barang>>> &daftarbarang){
-    ifstream stok("penyimpanan.csv");
+void bukafile(vector<barang> &daftarbarang){
+    ifstream stok("Penyimpanan.csv");
     string baris;
 
+    daftarbarang.clear();
+    getline(stok, baris);
     while(getline(stok, baris)){
         stringstream ss(baris);
-        string kode, nama, hbeli, hjual, promo, hpromo, jumlah;
+        string kode, nama, hbeli, hjual, promo, diskon, hpromo, jumlah;
 
         getline(ss, kode, ',');
         getline(ss, nama, ',');
         getline(ss, hbeli, ',');
         getline(ss, hjual, ',');
         getline(ss, promo, ',');
+        getline(ss, diskon, ',');
         getline(ss, hpromo, ',');
         getline(ss, jumlah);
         
         barang isi;
         isi.kodeunik = stoi(kode);
         isi.namabarang = nama;
-        isi.hargabeli = stod(hbeli);
-        isi.hargajual = stod(hjual);
-        isi.namapromo = stod(promo);
-        isi.hargasetelahdiskon = stod(hpromo);
+        isi.hargabeli = stof(hbeli);
+        isi.hargajual = stof(hjual);
+        isi.namapromo = promo;
+        isi.diskon = stoi(diskon);
+        isi.hargasetelahdiskon = stof(hpromo);
         isi.jumlahstok = stoi(jumlah);
+        daftarbarang.push_back(isi);
     }
+    
     stok.close();
 }
 
-void simpancsv(vector<vector<vector<barang>>> &daftarbarang){
-    ofstream stok("Penyimpanan.cpp");
+// MENYIMPAN SETIAP PERUBAHAN ======================
+void simpancsv(vector<barang> &daftarbarang){
+    ofstream stok("Penyimpanan.csv");
     stok << "kodeunik,namabarang,hargabeli,hargajual,namapromo,diskon,hargapromo,jumlahstok\n";
     for (int i=0; i < daftarbarang.size(); i++){
-       
+       stok << daftarbarang[i].kodeunik << "," 
+            << daftarbarang[i].namabarang << "," 
+            << daftarbarang[i].hargabeli << "," 
+            << daftarbarang[i].hargajual << "," 
+            << daftarbarang[i].namapromo << ","
+            << daftarbarang[i].diskon << "," 
+            << daftarbarang[i].hargasetelahdiskon << "," 
+            << daftarbarang[i].jumlahstok << "\n";
     }
-}
-
-void tambah(){
-
 }
