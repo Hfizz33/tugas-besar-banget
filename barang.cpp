@@ -14,8 +14,13 @@ vector<barang> daftarbarang;
 void PemberianPromo() {
   int pilihdiskon;
   double diskon;
-  cout << "Silahkan memilih salah satu:\n1. Nataru (40%)\n2. Imlek (35%)\n3. "
-          "Ramadhan (40%)\n4. Input sendiri\nPilihan: ";
+  cout << "\nSilahkan memilih salah satu: "<< endl;
+  cout << "[1] Nataru (40%)" << endl;
+  cout << "[2] Imlek (35%)" << endl;
+  cout << "[3] Ramadhan (40%)" << endl;
+  cout << "[4] Input sendiri" << endl;
+  cout << "----------------------------" << endl;
+  cout << "[>] Pilihan: " ;
   cin >> pilihdiskon;
 
   if (pilihdiskon == 1) {
@@ -37,7 +42,7 @@ void PemberianPromo() {
         baru.hargajual - (baru.hargajual * (diskon / 100));
     baru.diskon = 40;
   } else {
-    cout << "Nama promo: ";
+    cout << "\nNama promo: ";
     cin.ignore(); // Membersihkan buffer sebelum getline
     getline(cin, baru.namapromo);
     cout << "Diskon (%): ";
@@ -55,7 +60,7 @@ void TambahBarang() {
 
     // Pengecekan kode unik agar tidak duplikat
     while (true) {
-      cout << "Masukkan angka unik untuk barang: ";
+      cout << "Masukkan angka unik untuk barang : ";
       cin >> baru.kodeunik;
 
       bool duplikat = false;
@@ -67,24 +72,24 @@ void TambahBarang() {
       }
 
       if (duplikat) {
-        cout << "Kode unik sudah digunakan! Silahkan masukkan angka lain.\n ";
+        cout << "!!Kode unik sudah digunakan! Silahkan masukkan angka lain.\n ";
       } else {
         break; // Kode unik aman, lanjut ke input berikutnya
       }
     }
 
-    cout << "Masukkan nama barang: ";
+    cout << "\n[-] Masukkan nama barang\t: ";
     cin.ignore(); // Wajib ada agar input nama barang tidak ter-skip
     getline(cin, baru.namabarang);
 
-    cout << "Harga beli: ";
+    cout << "[-] Harga beli\t: ";
     cin >> baru.hargabeli;
-    cout << "Harga jual: ";
+    cout << "[-] Harga jual\t: ";
     cin >> baru.hargajual;
-    cout << "jumlah stok: ";
+    cout << "[-] Jumlah stok\t: ";
     cin >> baru.jumlahstok;
 
-    cout << "Tambahkan promo? (y/n): ";
+    cout << "[-] Tambahkan promo? (y/n) : ";
     cin >> pilihan;
     if (pilihan == 'y' || pilihan == 'Y') {
       PemberianPromo();
@@ -283,7 +288,7 @@ void LaporanPenjualanHarian() {
 
 void RestockBarang() {
   if (daftarbarang.empty()) {
-    cout << "isi barang dulu lawak\n";
+    cout << "\n!! Isi barang dulu lawak\n";
     return;
   }
   int koderestock;
@@ -300,20 +305,20 @@ void RestockBarang() {
     }
     int jumlahrestock;
     if (indexKetemu == true) {
-      cout << "nama barang: " << daftarbarang[i].namabarang
-           << "\nstok saat ini: " << daftarbarang[i].jumlahstok
-           << "\n\nmasukkan jumlah yang di restock: ";
+      cout << "Nama barang\t: " << daftarbarang[i].namabarang
+           << "\nStok saat ini\t: " << daftarbarang[i].jumlahstok
+           << "\n\nMasukkan jumlah yang di restock\t: ";
       cin >> jumlahrestock;
 
-      cout << "Stok terbaru sudah di tambahkan!\nBarang: "
+      cout << "Stok terbaru sudah di tambahkan!\nBarang : "
            << daftarbarang[i].namabarang
-           << "\nstok sebelumnya: " << daftarbarang[i].jumlahstok << endl;
+           << "\nStok sebelumnya\t: " << daftarbarang[i].jumlahstok << endl;
       daftarbarang[i].jumlahstok = daftarbarang[i].jumlahstok + jumlahrestock;
-      cout << "stok sesudah: " << daftarbarang[i].jumlahstok << endl;
+      cout << "stok sesudah\t: " << daftarbarang[i].jumlahstok << endl;
       simpancsv(daftarbarang);
       break;
     } else {
-      cout << "kode unik gaada di daftar. Nipu kah?";
+      cout << "!! Kode unik tidak ada di daftar";
     }
   }
 }
@@ -395,7 +400,7 @@ void tampilbarang() {
 
   // Tabel peringatan hanya akan muncul jika adaStokTipis bernilai true
   if (adaStokTipis) {
-    cout << "\n\nPERINGATAN: DAFTAR BARANG DENGAN STOK KURANG DARI 5\n";
+    cout << "\n\n!! PERINGATAN: DAFTAR BARANG DENGAN STOK KURANG DARI 5\n";
     cout
         << "=================================================================="
            "================================================================\n";
@@ -423,7 +428,13 @@ void tampilbarang() {
              << daftarbarang[i].jumlahstok << endl;
       }
     }
+    cout << "\n================================================================"
+            "=================================================================="
+            "\n";
+            
+  } else if (daftarbarang.empty()){
+      cout << "\n==== Gudang kosong ======" << endl;
   } else {
-    cout << "semua stok aman diatas 5";
+      cout << "\n==== Semua stok aman diatas 5 ====" << endl;
   }
 }

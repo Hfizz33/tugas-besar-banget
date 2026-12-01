@@ -8,21 +8,25 @@ int main(int argc, char *argv[]) {
   // berada di login.
   login();
 
-  cout << "==========================\n";
-  cout << "===selamat datang kasir===\n";
-  cout << "==========================\n";
+  cout << "==============================================" << endl;
+  cout << "=== SELAMAT DATANG DI MANAJEMEN STOK OKEO ====" << endl;
+  cout << "==============================================" << endl;
 
   do {
 
-    cout << "silahkan pilih salah satu opsi di bawah ini:\n"
-         << "1. daftar barang\n"
-         << "2. laporan penjualan harian\n"
-         << "3. restock barang\n"
-         << "4. Pemberian Promo\n"
-         << "5. Hapus barang\n"
-         << "6. keluar program\n"
-         << "pilih rentang angka diatas\n>> ";
+    cout << "\n==============================================" << endl;
+    cout << "silahkan pilih salah satu opsi di bawah ini:\n";
+    cout << "----------------------------------------------" << endl;
+    cout << "[1] Daftar barang                            |\n"
+         << "[2] Laporan penjualan harian                 |\n"
+         << "[3] Restock barang                           |\n"
+         << "[4] Pemberian Promo                          |\n"
+         << "[5] Hapus barang                             |\n"
+         << "[6] Keluar program                           |\n";
+    cout << "==============================================" << endl;
+    cout << "[>] Pilih rentang angka diatas            : ";
     cin >> pilihan;
+    cout << "==============================================\n" << endl;
 
     switch (pilihan) {
     case 1: {
@@ -35,9 +39,13 @@ int main(int argc, char *argv[]) {
     }
     case 3: {
       int pilihopsi;
-      cout << "silahkan pilih salah satu opsi:\n1.restock barang yang sudah "
-              "ada.\n2.tambah barang baru\nmasukkan opsi: ";
+      cout << "SILAHKAN PILIH SALAH SATU OPSI : " << endl;
+      cout << "[1] Restock barang di gudang" << endl;
+      cout << "[2] Tambah barang baru " << endl;
+      cout << "-------------------------------" << endl;
+      cout << "[>] Masukkan opsi           : " ;
       cin >> pilihopsi;
+      cout << "-------------------------------" << endl;
       if (pilihopsi == 1) {
         RestockBarang();
       } else if (pilihopsi == 2) {
@@ -54,12 +62,12 @@ int main(int argc, char *argv[]) {
       break;
     }
     case 6: {
-      cout << "senang bekerja dengan anda, karyawan~";
+      cout << "Senang bekerja dengan anda, karyawan~\n";
       break;
     }
 
     default: {
-      cout << "opsi tidak valid!\n mengulangi daftar...";
+      cout << "Opsi tidak valid!\n mengulangi daftar...\n";
     }
     }
   } while (!(pilihan == 6));
