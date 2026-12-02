@@ -10,6 +10,42 @@ using namespace std;
 barang baru;
 vector<barang> daftarbarang;
 
+// Gunakan pass-by-reference (&) agar variabel 'baru' langsung ter-update
+void AturPromoBarangBaru(barang &item) {
+  int pilihdiskon;
+  double diskon = 0;
+
+  cout << "\nSilahkan memilih salah satu: " << endl;
+  cout << "[1] Nataru (40%)" << endl;
+  cout << "[2] Imlek (35%)" << endl;
+  cout << "[3] Ramadhan (40%)" << endl;
+  cout << "[4] Input sendiri" << endl;
+  cout << "----------------------------" << endl;
+  cout << "[>] Pilihan: ";
+  cin >> pilihdiskon;
+
+  if (pilihdiskon == 1) {
+    diskon = 40;
+    item.namapromo = "Nataru";
+  } else if (pilihdiskon == 2) {
+    diskon = 35;
+    item.namapromo = "Imlek";
+  } else if (pilihdiskon == 3) {
+    diskon = 40;
+    item.namapromo = "Ramadhan";
+  } else {
+    cout << "\nNama promo: ";
+    cin.ignore();
+    getline(cin, item.namapromo);
+    cout << "Diskon (%): ";
+    cin >> diskon;
+  }
+
+  item.diskon = diskon;
+  item.hargasetelahdiskon =
+      item.hargajual - (item.hargajual * (diskon / 100.0));
+}
+
 void PemberianPromo(int kodeunik) {
   if (daftarbarang.empty()) {
     cout << "\n!! Isi barang dulu lawak\n";
@@ -108,11 +144,11 @@ void TambahBarang() {
     cout << "[-] Tambahkan promo? (y/n) : ";
     cin >> pilihan;
     if (pilihan == 'y' || pilihan == 'Y') {
-      PemberianPromo(kodesementara);
+      AturPromoBarangBaru(baru); // Langsung proses tanpa cek vector
     } else {
       baru.hargasetelahdiskon = baru.hargajual;
       baru.namapromo = "Tidak ada promo";
-      baru.diskon = 0; // Supaya tidak muncul angka acak memori saat tanpa promo
+      baru.diskon = 0;
     }
 
     // Buat lapisan 3D baru untuk kodeunik yang sudah terjamin unik
