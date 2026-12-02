@@ -43,7 +43,7 @@ int main(int argc, char *argv[]) {
       cout << "[1] Restock barang di gudang" << endl;
       cout << "[2] Tambah barang baru " << endl;
       cout << "-------------------------------" << endl;
-      cout << "[>] Masukkan opsi           : " ;
+      cout << "[>] Masukkan opsi           : ";
       cin >> pilihopsi;
       cout << "-------------------------------" << endl;
       if (pilihopsi == 1) {
@@ -54,7 +54,10 @@ int main(int argc, char *argv[]) {
       break;
     }
     case 4: {
-      // laporan penjualan
+      int kodeunik;
+      cout << "masukkan kode unik pada barang: ";
+      cin >> kodeunik;
+      PemberianPromo(kodeunik);
       break;
     }
     case 5: {

@@ -8,48 +8,63 @@
 using namespace std;
 
 barang baru;
-// 1. Ubah jadi 3 Dimensi: [Lapisan Kode Unik][Baris][Kolom Barang]
 vector<barang> daftarbarang;
 
-void PemberianPromo() {
-  int pilihdiskon;
-  double diskon;
-  cout << "\nSilahkan memilih salah satu: "<< endl;
-  cout << "[1] Nataru (40%)" << endl;
-  cout << "[2] Imlek (35%)" << endl;
-  cout << "[3] Ramadhan (40%)" << endl;
-  cout << "[4] Input sendiri" << endl;
-  cout << "----------------------------" << endl;
-  cout << "[>] Pilihan: " ;
-  cin >> pilihdiskon;
+void PemberianPromo(int kodeunik) {
+  if (daftarbarang.empty()) {
+    cout << "\n!! Isi barang dulu lawak\n";
+    return;
+  }
+  bool indexKetemu = false;
+  for (int i = 0; i < daftarbarang.size(); i++) {
+    if (daftarbarang[i].kodeunik == kodeunik) {
+      indexKetemu = true;
+      break;
+    }
+  }
+  if (indexKetemu == true) {
+    int pilihdiskon;
+    double diskon;
+    cout << "\nSilahkan memilih salah satu: " << endl;
+    cout << "[1] Nataru (40%)" << endl;
+    cout << "[2] Imlek (35%)" << endl;
+    cout << "[3] Ramadhan (40%)" << endl;
+    cout << "[4] Input sendiri" << endl;
+    cout << "----------------------------" << endl;
+    cout << "[>] Pilihan: ";
+    cin >> pilihdiskon;
 
-  if (pilihdiskon == 1) {
-    diskon = 40;
-    baru.namapromo = "Nataru";
-    baru.hargasetelahdiskon =
-        baru.hargajual - (baru.hargajual * (diskon / 100));
-    baru.diskon = 40;
-  } else if (pilihdiskon == 2) {
-    diskon = 35;
-    baru.namapromo = "Imlek";
-    baru.hargasetelahdiskon =
-        baru.hargajual - (baru.hargajual * (diskon / 100));
-    baru.diskon = 35;
-  } else if (pilihdiskon == 3) {
-    diskon = 40;
-    baru.namapromo = "Ramadhan";
-    baru.hargasetelahdiskon =
-        baru.hargajual - (baru.hargajual * (diskon / 100));
-    baru.diskon = 40;
+    if (pilihdiskon == 1) {
+      diskon = 40;
+      baru.namapromo = "Nataru";
+      baru.hargasetelahdiskon =
+          baru.hargajual - (baru.hargajual * (diskon / 100));
+      baru.diskon = 40;
+    } else if (pilihdiskon == 2) {
+      diskon = 35;
+      baru.namapromo = "Imlek";
+      baru.hargasetelahdiskon =
+          baru.hargajual - (baru.hargajual * (diskon / 100));
+      baru.diskon = 35;
+    } else if (pilihdiskon == 3) {
+      diskon = 40;
+      baru.namapromo = "Ramadhan";
+      baru.hargasetelahdiskon =
+          baru.hargajual - (baru.hargajual * (diskon / 100));
+      baru.diskon = 40;
+    } else {
+      cout << "\nNama promo: ";
+      cin.ignore(); // Membersihkan buffer sebelum getline
+      getline(cin, baru.namapromo);
+      cout << "Diskon (%): ";
+      cin >> diskon;
+      baru.hargasetelahdiskon =
+          baru.hargajual - (baru.hargajual * (diskon / 100));
+      baru.diskon = diskon;
+    }
+
   } else {
-    cout << "\nNama promo: ";
-    cin.ignore(); // Membersihkan buffer sebelum getline
-    getline(cin, baru.namapromo);
-    cout << "Diskon (%): ";
-    cin >> diskon;
-    baru.hargasetelahdiskon =
-        baru.hargajual - (baru.hargajual * (diskon / 100));
-    baru.diskon = diskon;
+    cout << "!! Kode unik tidak ada di daftar";
   }
 }
 
@@ -78,6 +93,7 @@ void TambahBarang() {
       }
     }
 
+    int kodesementara = baru.kodeunik;
     cout << "\n[-] Masukkan nama barang\t: ";
     cin.ignore(); // Wajib ada agar input nama barang tidak ter-skip
     getline(cin, baru.namabarang);
@@ -92,7 +108,7 @@ void TambahBarang() {
     cout << "[-] Tambahkan promo? (y/n) : ";
     cin >> pilihan;
     if (pilihan == 'y' || pilihan == 'Y') {
-      PemberianPromo();
+      PemberianPromo(kodesementara);
     } else {
       baru.hargasetelahdiskon = baru.hargajual;
       baru.namapromo = "Tidak ada promo";
@@ -431,10 +447,10 @@ void tampilbarang() {
     cout << "\n================================================================"
             "=================================================================="
             "\n";
-            
-  } else if (daftarbarang.empty()){
-      cout << "\n==== Gudang kosong ======" << endl;
+
+  } else if (daftarbarang.empty()) {
+    cout << "\n==== Gudang kosong ======" << endl;
   } else {
-      cout << "\n==== Semua stok aman diatas 5 ====" << endl;
+    cout << "\n==== Semua stok aman diatas 5 ====" << endl;
   }
 }

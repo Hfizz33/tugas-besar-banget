@@ -21,6 +21,7 @@ void TambahBarang();
 void HapusBarang();
 void RestockBarang();
 void LaporanPenjualanHarian();
+void PemberianPromo(int kodeunik);
 
 extern vector<barang> daftarbarang;
 
