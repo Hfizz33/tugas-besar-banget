@@ -52,7 +52,8 @@ void PemberianPromo(int kodeunik) {
     return;
   }
   bool indexKetemu = false;
-  for (int i = 0; i < daftarbarang.size(); i++) {
+  int i = 0;
+  for (; i < daftarbarang.size(); i++) {
     if (daftarbarang[i].kodeunik == kodeunik) {
       indexKetemu = true;
       break;
@@ -72,22 +73,25 @@ void PemberianPromo(int kodeunik) {
 
     if (pilihdiskon == 1) {
       diskon = 40;
-      baru.namapromo = "Nataru";
-      baru.hargasetelahdiskon =
-          baru.hargajual - (baru.hargajual * (diskon / 100));
-      baru.diskon = 40;
+      daftarbarang[i].namapromo = "Nataru";
+      daftarbarang[i].hargasetelahdiskon =
+          daftarbarang[i].hargajual -
+          (daftarbarang[i].hargajual * (diskon / 100));
+      daftarbarang[i].diskon = 40;
     } else if (pilihdiskon == 2) {
       diskon = 35;
-      baru.namapromo = "Imlek";
-      baru.hargasetelahdiskon =
-          baru.hargajual - (baru.hargajual * (diskon / 100));
-      baru.diskon = 35;
+      daftarbarang[i].namapromo = "Imlek";
+      daftarbarang[i].hargasetelahdiskon =
+          daftarbarang[i].hargajual -
+          (daftarbarang[i].hargajual * (diskon / 100));
+      daftarbarang[i].diskon = 35;
     } else if (pilihdiskon == 3) {
       diskon = 40;
-      baru.namapromo = "Ramadhan";
-      baru.hargasetelahdiskon =
-          baru.hargajual - (baru.hargajual * (diskon / 100));
-      baru.diskon = 40;
+      daftarbarang[i].namapromo = "Ramadhan";
+      daftarbarang[i].hargasetelahdiskon =
+          daftarbarang[i].hargajual -
+          (daftarbarang[i].hargajual * (diskon / 100));
+      daftarbarang[i].diskon = 40;
     } else {
       cout << "\nNama promo: ";
       cin.ignore(); // Membersihkan buffer sebelum getline
@@ -99,6 +103,7 @@ void PemberianPromo(int kodeunik) {
       baru.diskon = diskon;
     }
 
+    simpancsv(daftarbarang);
   } else {
     cout << "!! Kode unik tidak ada di daftar";
   }
