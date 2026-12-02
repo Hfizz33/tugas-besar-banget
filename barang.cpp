@@ -95,12 +95,13 @@ void PemberianPromo(int kodeunik) {
     } else {
       cout << "\nNama promo: ";
       cin.ignore(); // Membersihkan buffer sebelum getline
-      getline(cin, baru.namapromo);
+      getline(cin, daftarbarang[i].namapromo);
       cout << "Diskon (%): ";
       cin >> diskon;
-      baru.hargasetelahdiskon =
-          baru.hargajual - (baru.hargajual * (diskon / 100));
-      baru.diskon = diskon;
+      daftarbarang[i].hargasetelahdiskon =
+          daftarbarang[i].hargajual -
+          (daftarbarang[i].hargajual * (diskon / 100));
+      daftarbarang[i].diskon = diskon;
     }
 
     simpancsv(daftarbarang);
