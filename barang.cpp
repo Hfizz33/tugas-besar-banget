@@ -103,10 +103,9 @@ void PemberianPromo(int kodeunik) {
       getline(cin, daftarbarang[i].namapromo);
       cout << "Diskon (%): ";
       cin >> diskon;
-      daftarbarang[i].hargasetelahdiskon = daftarbarang[i].hargajual - (daftarbarang[i].hargajual * (diskon / 100));
-      daftarbarang[i].diskon = diskon;
-      cout << "Masa Berlaku (Hari) : ";
-      cin >> daftarbarang[i].masaberlaku;
+      baru.hargasetelahdiskon =
+          baru.hargajual - (baru.hargajual * (diskon / 100));
+      baru.diskon = diskon;
     }
 
     simpancsv(daftarbarang);
