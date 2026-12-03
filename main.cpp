@@ -65,7 +65,7 @@ int main(int argc, char *argv[]) {
       break;
     }
     case 6: {
-      cout << "Senang bekerja dengan anda, karyawan~\n";
+      cout << "SENANG BEKERJA DENGAN ANDA :)\n";
       break;
     }
 

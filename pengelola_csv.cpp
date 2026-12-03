@@ -2,7 +2,6 @@
 #include <fstream>
 #include <string>
 #include <sstream>
-#include <vector>
 #include "login.hpp"
 using namespace std;
 
@@ -15,7 +14,7 @@ void bukafile(vector<barang> &daftarbarang){
     getline(stok, baris);
     while(getline(stok, baris)){
         stringstream ss(baris);
-        string kode, nama, hbeli, hjual, promo, diskon, hpromo, jumlah;
+        string kode, nama, hbeli, hjual, promo, diskon, hpromo, promomulai, masaberlaku, jumlah;
 
         getline(ss, kode, ',');
         getline(ss, nama, ',');
@@ -24,6 +23,8 @@ void bukafile(vector<barang> &daftarbarang){
         getline(ss, promo, ',');
         getline(ss, diskon, ',');
         getline(ss, hpromo, ',');
+        getline(ss, promomulai, ',');
+        getline(ss, masaberlaku, ',');
         getline(ss, jumlah);
         
         barang isi;
@@ -34,17 +35,20 @@ void bukafile(vector<barang> &daftarbarang){
         isi.namapromo = promo;
         isi.diskon = stoi(diskon);
         isi.hargasetelahdiskon = stof(hpromo);
+        isi.promomulai = (time_t)stoll(promomulai);
+        isi.masaberlaku = stoi(masaberlaku);
         isi.jumlahstok = stoi(jumlah);
         daftarbarang.push_back(isi);
     }
     
     stok.close();
+    perbaruipromo();
 }
 
 // MENYIMPAN SETIAP PERUBAHAN ======================
 void simpancsv(vector<barang> &daftarbarang){
     ofstream stok("Penyimpanan.csv");
-    stok << "kodeunik,namabarang,hargabeli,hargajual,namapromo,diskon,hargapromo,jumlahstok\n";
+    stok << "kodeunik,namabarang,hargabeli,hargajual,namapromo,diskon,hargapromo,promomulai,masaberlaku,jumlahstok\n";
     for (int i=0; i < daftarbarang.size(); i++){
        stok << daftarbarang[i].kodeunik << "," 
             << daftarbarang[i].namabarang << "," 
@@ -53,6 +57,8 @@ void simpancsv(vector<barang> &daftarbarang){
             << daftarbarang[i].namapromo << ","
             << daftarbarang[i].diskon << "," 
             << daftarbarang[i].hargasetelahdiskon << "," 
+            << daftarbarang[i].promomulai << ","
+            << daftarbarang[i].masaberlaku << ","
             << daftarbarang[i].jumlahstok << "\n";
     }
 }

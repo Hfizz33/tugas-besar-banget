@@ -12,13 +12,14 @@ vector<barang> daftarbarang;
 
 // Gunakan pass-by-reference (&) agar variabel 'baru' langsung ter-update
 void AturPromoBarangBaru(barang &item) {
+  item.promomulai = time(0);
   int pilihdiskon;
   double diskon = 0;
 
   cout << "\nSilahkan memilih salah satu: " << endl;
-  cout << "[1] Nataru (40%)" << endl;
-  cout << "[2] Imlek (35%)" << endl;
-  cout << "[3] Ramadhan (40%)" << endl;
+  cout << "[1] Nataru (40%)  Masa berlaku 17 hari" << endl;
+  cout << "[2] Imlek (35%)  Masa berlaku 17 hari" << endl;
+  cout << "[3] Ramadhan (40%)  Masa berlaku 30 hari" << endl;
   cout << "[4] Input sendiri" << endl;
   cout << "----------------------------" << endl;
   cout << "[>] Pilihan: ";
@@ -27,23 +28,28 @@ void AturPromoBarangBaru(barang &item) {
   if (pilihdiskon == 1) {
     diskon = 40;
     item.namapromo = "Nataru";
+    item.masaberlaku = 17;
   } else if (pilihdiskon == 2) {
     diskon = 35;
     item.namapromo = "Imlek";
+    item.masaberlaku = 17;
   } else if (pilihdiskon == 3) {
     diskon = 40;
     item.namapromo = "Ramadhan";
+    item.masaberlaku = 30;
   } else {
     cout << "\nNama promo: ";
     cin.ignore();
     getline(cin, item.namapromo);
-    cout << "Diskon (%): ";
+    cout << "Diskon (%) : ";
     cin >> diskon;
+    cout << "Masa Berlaku (Hari) : ";
+    cin >> item.masaberlaku;
   }
+  cout << "\nPromo " << item.namapromo << " berhasil ditambahkan\n" << endl;
 
   item.diskon = diskon;
-  item.hargasetelahdiskon =
-      item.hargajual - (item.hargajual * (diskon / 100.0));
+  item.hargasetelahdiskon = item.hargajual - (item.hargajual * (diskon / 100.0));
 }
 
 void PemberianPromo(int kodeunik) {
@@ -51,6 +57,7 @@ void PemberianPromo(int kodeunik) {
     cout << "\n!! Isi barang dulu lawak\n";
     return;
   }
+
   bool indexKetemu = false;
   int i = 0;
   for (; i < daftarbarang.size(); i++) {
@@ -59,13 +66,14 @@ void PemberianPromo(int kodeunik) {
       break;
     }
   }
+  daftarbarang[i].promomulai = time(0);
   if (indexKetemu == true) {
     int pilihdiskon;
     double diskon;
     cout << "\nSilahkan memilih salah satu: " << endl;
-    cout << "[1] Nataru (40%)" << endl;
-    cout << "[2] Imlek (35%)" << endl;
-    cout << "[3] Ramadhan (40%)" << endl;
+    cout << "[1] Nataru (40%) Masa berlaku 17 hari" << endl;
+    cout << "[2] Imlek (35%) Masa berlaku 17 hari" << endl;
+    cout << "[3] Ramadhan (40%)  Masa berlaku 30 hari" << endl;
     cout << "[4] Input sendiri" << endl;
     cout << "----------------------------" << endl;
     cout << "[>] Pilihan: ";
@@ -74,33 +82,31 @@ void PemberianPromo(int kodeunik) {
     if (pilihdiskon == 1) {
       diskon = 40;
       daftarbarang[i].namapromo = "Nataru";
-      daftarbarang[i].hargasetelahdiskon =
-          daftarbarang[i].hargajual -
-          (daftarbarang[i].hargajual * (diskon / 100));
+      daftarbarang[i].hargasetelahdiskon = daftarbarang[i].hargajual - (daftarbarang[i].hargajual * (diskon / 100));
       daftarbarang[i].diskon = 40;
+      daftarbarang[i].masaberlaku = 17;
     } else if (pilihdiskon == 2) {
       diskon = 35;
       daftarbarang[i].namapromo = "Imlek";
-      daftarbarang[i].hargasetelahdiskon =
-          daftarbarang[i].hargajual -
-          (daftarbarang[i].hargajual * (diskon / 100));
+      daftarbarang[i].hargasetelahdiskon = daftarbarang[i].hargajual - (daftarbarang[i].hargajual * (diskon / 100));
       daftarbarang[i].diskon = 35;
+      daftarbarang[i].masaberlaku = 17;
     } else if (pilihdiskon == 3) {
       diskon = 40;
       daftarbarang[i].namapromo = "Ramadhan";
-      daftarbarang[i].hargasetelahdiskon =
-          daftarbarang[i].hargajual -
-          (daftarbarang[i].hargajual * (diskon / 100));
+      daftarbarang[i].hargasetelahdiskon = daftarbarang[i].hargajual - (daftarbarang[i].hargajual * (diskon / 100));
       daftarbarang[i].diskon = 40;
+      daftarbarang[i].masaberlaku = 30;
     } else {
       cout << "\nNama promo: ";
       cin.ignore(); // Membersihkan buffer sebelum getline
-      getline(cin, baru.namapromo);
+      getline(cin, daftarbarang[i].namapromo);
       cout << "Diskon (%): ";
       cin >> diskon;
-      baru.hargasetelahdiskon =
-          baru.hargajual - (baru.hargajual * (diskon / 100));
-      baru.diskon = diskon;
+      daftarbarang[i].hargasetelahdiskon = daftarbarang[i].hargajual - (daftarbarang[i].hargajual * (diskon / 100));
+      daftarbarang[i].diskon = diskon;
+      cout << "Masa Berlaku (Hari) : ";
+      cin >> daftarbarang[i].masaberlaku;
     }
 
     simpancsv(daftarbarang);
@@ -135,7 +141,7 @@ void TambahBarang() {
     }
 
     int kodesementara = baru.kodeunik;
-    cout << "\n[-] Masukkan nama barang\t: ";
+    cout << "\n[-] Masukkan nama barang : ";
     cin.ignore(); // Wajib ada agar input nama barang tidak ter-skip
     getline(cin, baru.namabarang);
 
@@ -417,34 +423,40 @@ void HapusBarang() {
 }
 
 void tampilbarang() {
-
+  perbaruipromo();
   cout << fixed << setprecision(0);
 
-  cout << "\n=================================================================="
-          "================================================================\n";
+  cout << "\n====================================================================="
+          "==============================================================================\n";
   // Bagian Header Tabel
   cout << left << setw(5) << "No" << "| " << setw(11) << "Kode Unik" << "| "
        << setw(22) << "Nama Barang" << "| " << setw(14) << "Harga Beli" << "| "
        << setw(14) << "Harga Jual" << "| " << setw(22) << "Promo" << "| "
-       << setw(15) << "Harga Promo" << "| " << setw(13) << "jumlah stok";
-  cout << "\n=================================================================="
-          "================================================================\n";
+        << setw(15) << "Harga Promo" << "| " << setw(15) << "Masa Berlaku" << "| " << setw(13) << "jumlah stok";
+  cout << "\n====================================================================="
+          "==============================================================================\n";
 
   // 3. Loop 3 tingkat (i = lapisan kodeunik, j = baris, k = kolom)
   int no = 1;
   for (int i = 0; i < daftarbarang.size(); i++) {
-    string teksPromo = daftarbarang[i].namapromo + " (" +
-                       to_string(daftarbarang[i].diskon) + "%)";
+
+    string teksPromo = daftarbarang[i].namapromo + " (" + to_string(daftarbarang[i].diskon) + "%)";
+    string teksmasaberlaku = to_string(sisahari(daftarbarang[i])) + " hari";
+    string tekshbeli = "Rp " + to_string((long long)(daftarbarang[i].hargabeli + 0.5));
+    string tekshjual = "Rp " + to_string((long long)(daftarbarang[i].hargajual + 0.5));
+    string tekshpromo = "Rp " + to_string((long long)(daftarbarang[i].hargasetelahdiskon + 0.5));
+
     cout << left << setw(5) << no++ << "| " << setw(11)
          << daftarbarang[i].kodeunik << "| " << setw(22)
          << daftarbarang[i].namabarang << "| " << setw(14)
-         << daftarbarang[i].hargabeli << "| " << setw(14)
-         << daftarbarang[i].hargajual << "| " << setw(22) << teksPromo << "| "
-         << setw(15) << daftarbarang[i].hargasetelahdiskon << "| "
+         << tekshbeli << "| " << setw(14)
+         << tekshjual << "| " << setw(22) << teksPromo << "| "
+         << setw(15) << tekshpromo << "| "
+         << setw(15) << teksmasaberlaku << "| "
          << daftarbarang[i].jumlahstok << endl;
   }
-  cout << "===================================================================="
-          "==============================================================\n";
+  cout << "================================================================================"
+          "===================================================================\n" << endl;
 
   // Cek dulu apakah ada barang yang stoknya kurang dari 5
   bool adaStokTipis = false;
@@ -458,36 +470,38 @@ void tampilbarang() {
   // Tabel peringatan hanya akan muncul jika adaStokTipis bernilai true
   if (adaStokTipis) {
     cout << "\n\n!! PERINGATAN: DAFTAR BARANG DENGAN STOK KURANG DARI 5\n";
-    cout
-        << "=================================================================="
-           "================================================================\n";
+    cout << "\n====================================================================="
+          "==============================================================================\n";
     cout << left << setw(5) << "No" << "| " << setw(11) << "Kode Unik" << "| "
          << setw(22) << "Nama Barang" << "| " << setw(14) << "Harga Beli"
          << "| " << setw(14) << "Harga Jual" << "| " << setw(22) << "Promo"
-         << "| " << setw(15) << "Harga Promo" << "| " << setw(13)
-         << "jumlah stok";
-    cout << "\n================================================================"
-            "=================================================================="
-            "\n";
+         << "| " << setw(15) << "Harga Promo" << "| " << setw(15)
+         << "Masa Berlaku" << "| "<< setw(13) << "jumlah stok";
+    cout << "\n====================================================================="
+          "==============================================================================\n";
 
     int noTipis = 1;
     for (int i = 0; i < daftarbarang.size(); i++) {
       if (daftarbarang[i].jumlahstok < 5) {
-        string teksPromo = daftarbarang[i].namapromo + " (" +
-                           to_string(daftarbarang[i].diskon) + "%)";
 
+        string teksPromo = daftarbarang[i].namapromo + " (" + to_string(daftarbarang[i].diskon) + "%)";
+        string teksmasaberlaku = to_string(sisahari(daftarbarang[i])) + " hari";
+        string tekshbeli = "Rp " + to_string((long long)(daftarbarang[i].hargabeli + 0.5));
+        string tekshjual = "Rp " + to_string((long long)(daftarbarang[i].hargajual + 0.5));
+        string tekshpromo = "Rp " + to_string((long long)(daftarbarang[i].hargasetelahdiskon + 0.5));
+        
         cout << left << setw(5) << noTipis++ << "| " << setw(11)
              << daftarbarang[i].kodeunik << "| " << setw(22)
              << daftarbarang[i].namabarang << "| " << setw(14)
-             << daftarbarang[i].hargabeli << "| " << setw(14)
-             << daftarbarang[i].hargajual << "| " << setw(22) << teksPromo
-             << "| " << setw(15) << daftarbarang[i].hargasetelahdiskon << "| "
+             << tekshbeli << "| " << setw(14)
+             << tekshjual << "| " << setw(22) << teksPromo
+             << "| " << setw(15) << tekshpromo << "| "
+             << setw(15) << teksmasaberlaku << "| "
              << daftarbarang[i].jumlahstok << endl;
       }
     }
-    cout << "\n================================================================"
-            "=================================================================="
-            "\n";
+    cout << "====================================================================="
+          "==============================================================================\n";
 
   } else if (daftarbarang.empty()) {
     cout << "\n==== Gudang kosong ======" << endl;

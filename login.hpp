@@ -12,6 +12,8 @@ struct barang {
   string namapromo;
   int diskon;
   double hargasetelahdiskon;
+  time_t promomulai;
+  int masaberlaku;
 };
 
 string shiftCipher(const string &teks, int shift);
@@ -22,6 +24,8 @@ void HapusBarang();
 void RestockBarang();
 void LaporanPenjualanHarian();
 void PemberianPromo(int kodeunik);
+void perbaruipromo();
+int sisahari(barang &x);
 
 extern vector<barang> daftarbarang;
 
