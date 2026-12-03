@@ -1,4 +1,4 @@
-#include "login.hpp"
+#include "bridge.hpp"
 #include <iostream>
 using namespace std;
 int main(int argc, char *argv[]) {
@@ -54,10 +54,7 @@ int main(int argc, char *argv[]) {
       break;
     }
     case 4: {
-      int kodeunik;
-      cout << "masukkan kode unik pada barang: ";
-      cin >> kodeunik;
-      PemberianPromo(kodeunik);
+      PemberianPromo();
       break;
     }
     case 5: {

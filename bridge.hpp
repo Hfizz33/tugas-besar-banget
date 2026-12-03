@@ -23,7 +23,7 @@ void TambahBarang();
 void HapusBarang();
 void RestockBarang();
 void LaporanPenjualanHarian();
-void PemberianPromo(int kodeunik);
+void PemberianPromo();
 void perbaruipromo();
 int sisahari(barang &x);
 

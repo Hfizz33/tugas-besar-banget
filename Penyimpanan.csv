@@ -1,6 +1,9 @@
 kodeunik,namabarang,hargabeli,hargajual,namapromo,diskon,hargapromo,promomulai,masaberlaku,jumlahstok
-11,Beras,12000,15000,Nataru,40,9000,1796306004,17,251
+11,Beras,12000,15000,Ramadhan,40,9000,1796318111,30,201
 12,Telur,20000,21000,Inflasi,50,10500,1796306065,2,50
 25,Shampoo,200000,250000,HUT RI,75,62500,1796314289,30,100
 65,Minyak,500000,25000,Ramadhan,40,15000,1796316423,30,500
-0,Gula pasir,300000,12000,Ramadhan,40,7200,1796316658,30,500
+0,Gula pasir,300000,12000,Tidak ada promo,0,12000,0,0,500
+101,Benang halus,5000,8000,Nataru,40,4800,1796324286,17,3
+200,kipas angin,2000,6000,Ramadhan,40,3600,1796324701,30,50
+201,kaca,60000,900000,Tidak ada promo,0,900000,0,0,40
