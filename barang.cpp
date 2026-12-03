@@ -529,7 +529,10 @@ void tampilbarang() {
 
         string teksPromo = daftarbarang[i].namapromo + " (" +
                            to_string(daftarbarang[i].diskon) + "%)";
-        string teksmasaberlaku = to_string(sisahari(daftarbarang[i])) + " hari";
+        string teksmasaberlaku =
+            (daftarbarang[i].diskon > 0)
+                ? to_string(sisahari(daftarbarang[i])) + " hari"
+                : "-";
         string tekshbeli =
             "Rp " + to_string((long long)(daftarbarang[i].hargabeli + 0.5));
         string tekshjual =
