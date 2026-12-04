@@ -2,8 +2,8 @@
 #include <iomanip>
 #include <iostream>
 #include <ostream>
-#include <string>
 #include <vector>
+#include <string>
 
 using namespace std;
 
@@ -78,6 +78,7 @@ void PemberianPromo() {
         break;
       }
     }
+    cout << "[>] Menambah/Mengganti Promo Pada " << daftarbarang[i].namabarang << "." << endl;
     if (indexKetemu == true) {
       daftarbarang[i].promomulai = time(0);
       int pilihdiskon;
@@ -132,7 +133,7 @@ void PemberianPromo() {
 
       simpancsv(daftarbarang);
       cout << "\nPromo " << daftarbarang[i].namapromo
-           << " berhasil ditambahkan\n";
+           << " berhasil ditambahkan pada " << daftarbarang[i].namabarang << "\n";
       break;
     } else {
       cout << "!! Kode unik tidak ada di daftar\n";
